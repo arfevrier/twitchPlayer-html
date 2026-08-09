@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twitch Player</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-bar">
+        <span class="app-bar-title">Twitch Player</span>
+
+        <input type="text" id="input" placeholder="Streamer or video ID" autocomplete="off" spellcheck="false">
+
+        <div class="app-bar-group">
+            <label class="chip"><input type="radio" name="quality" data-live="best" data-vod="chunked" checked> Source</label>
+            <label class="chip"><input type="radio" name="quality" data-live="720p60" data-vod="720p60"> 720p60</label>
+            <label class="chip"><input type="radio" name="quality" data-live="720p" data-vod="720p30"> 720p</label>
+            <label class="chip"><input type="radio" name="quality" data-live="480p" data-vod="480p30"> 480p</label>
+            <label class="chip"><input type="radio" name="quality" data-live="360p" data-vod="360p30"> 360p</label>
+            <label class="chip"><input type="radio" name="quality" data-live="160p" data-vod="160p30"> 160p</label>
+            <label class="chip"><input type="radio" name="quality" data-live="audio_only" data-vod="audio_only"> Audio</label>
+        </div>
+
+        <button id="play-btn">▸ Open</button>
+    </header>
+
+    <main>
+        <p id="error" class="error" hidden></p>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
