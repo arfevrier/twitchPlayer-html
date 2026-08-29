@@ -4,15 +4,12 @@ const VALID_INPUT = /^[a-zA-Z0-9_]+$/;
 
 const input = document.getElementById("input");
 const playBtn = document.getElementById("play-btn");
+const qualities = document.getElementById("qualities");
 const error = document.getElementById("error");
+const main = document.querySelector("main");
 
 function isVod(value) {
     return /^\d+$/.test(value);
-}
-
-function getQuality() {
-    const selected = document.querySelector('input[name="quality"]:checked');
-    return isVod(input.value.trim()) ? selected.dataset.vod : selected.dataset.live;
 }
 
 function showError(message) {
@@ -44,11 +41,42 @@ function validateInput() {
     }
 }
 
-function buildUrl(value, quality) {
+function buildRawUrl(value) {
     if (isVod(value)) {
-        return `${API_BASE}/video/${encodeURIComponent(value)}/${quality}?url`;
+        return `${API_BASE}/video/${encodeURIComponent(value)}?raw`;
     }
-    return `${API_BASE}/${encodeURIComponent(value)}/${quality}?url`;
+    return `${API_BASE}/${encodeURIComponent(value)}?raw`;
+}
+
+function playStream(url) {
+    const existing = main.querySelector("video");
+    if (existing) existing.remove();
+    hideError();
+
+    const video = document.createElement("video");
+    video.controls = true;
+    video.autoplay = true;
+    video.setAttribute("width", "100%");
+    video.setAttribute("height", "100%");
+    video.setAttribute("name", "media");
+
+    const source = document.createElement("source");
+    source.src = url;
+    source.type = "application/vnd.apple.mpegurl";
+
+    video.appendChild(source);
+    main.appendChild(video);
+}
+
+function renderQualities(playlists) {
+    qualities.innerHTML = "";
+    for (const p of playlists) {
+        const btn = document.createElement("button");
+        btn.className = "chip";
+        btn.textContent = p.name;
+        btn.addEventListener("click", () => playStream(p.url));
+        qualities.appendChild(btn);
+    }
 }
 
 async function loadStream() {
@@ -60,12 +88,13 @@ async function loadStream() {
     if (!VALID_INPUT.test(value)) return;
 
     hideError();
+    qualities.innerHTML = "";
+    window.location.hash = value;
     playBtn.disabled = true;
     playBtn.textContent = "Loading...";
 
     try {
-        const url = buildUrl(value, getQuality());
-        const response = await fetch(url);
+        const response = await fetch(buildRawUrl(value));
 
         if (!response.ok) {
             const data = await response.json().catch(() => null);
@@ -74,14 +103,28 @@ async function loadStream() {
             return;
         }
 
-        const m3u8Url = await response.json();
-        window.open(m3u8Url, "_blank", "noopener,noreferrer");
+        const data = await response.json();
+        if (!data.playlists?.length) {
+            showError("No streams available.");
+            return;
+        }
+
+        renderQualities(data.playlists);
     } catch (e) {
         showError("Network error. Unable to reach the API.");
     } finally {
         playBtn.disabled = false;
         playBtn.textContent = "▸ Play";
     }
+}
+
+function playLocationHash() {
+  const hash = window.location.hash.slice(1);
+  console.log(hash)
+  if (hash) {
+    input.value = hash
+    loadStream();
+  }
 }
 
 playBtn.addEventListener("click", loadStream);
@@ -91,3 +134,5 @@ input.addEventListener("keydown", (e) => {
 });
 
 input.addEventListener("input", validateInput);
+
+document.addEventListener('DOMContentLoaded', playLocationHash);

@@ -5,8 +5,8 @@ Minimalist Twitch player for watching livestreams and VODs without going through
 ## Usage
 
 1. Enter a streamer name or a video ID
-2. Select the desired quality
-3. Click **Play**
+2. Click **Play** — available qualities are fetched from the API
+3. Click a quality button to start playback
 
 The input is auto-detected: digits only = VOD, otherwise = livestream. If invalid characters are detected (e.g. a pasted URL), the input field is greyed out.
 
@@ -23,10 +23,10 @@ The app uses the `api.arfevrier.fr/v2` API:
 
 | Endpoint | Description |
 |---|---|
-| `/twitch/{username}/{quality}?url` | m3u8 URL of a livestream |
-| `/twitch/video/{id}/{quality}?url` | m3u8 URL of a VOD |
+| `/twitch/{username}?raw` | Metadata + available playlists for a livestream |
+| `/twitch/video/{id}?raw` | Metadata + available playlists for a VOD |
 
-Available qualities: `best`/`chunked` (source), `720p60`, `480p30`, `360p30`, `audio_only`.
+The response includes a `playlists` array. Each entry has `name`, `resolution`, and `url`.
 
 ## Deployment
 

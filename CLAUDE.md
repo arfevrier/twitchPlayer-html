@@ -17,11 +17,16 @@ Minimalist Twitch player (live + VOD) as a static page.
 
 Base: `https://api.arfevrier.fr/v2`
 
-- `GET /twitch/{username}/{quality}?url` -- returns the m3u8 URL of a livestream (JSON string)
-- `GET /twitch/video/{id}/{quality}?url` -- returns the m3u8 URL of a VOD (JSON string)
-- Without `?url`, the API returns a 302 redirect to the m3u8
-- Live qualities: `best` (source), `720p60`, `480p30`, `360p30`, `audio_only`
-- VOD qualities: `chunked` (source), `720p60`, `480p30`, `360p30`, `audio_only`
+- `GET /twitch/{username}?raw` -- returns metadata + available playlists for a livestream (JSON)
+- `GET /twitch/video/{id}?raw` -- returns metadata + available playlists for a VOD (JSON)
+- Response includes a `playlists` array with `name`, `resolution`, `url` for each quality
+
+## Player flow
+
+1. User enters a streamer name or video ID and clicks Play
+2. The app fetches `?raw` to get available qualities
+3. Quality buttons appear in the app bar
+4. User clicks a quality → a `<video>` element is inserted in the page with the m3u8 URL
 
 ## Deployment
 
