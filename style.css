@@ -9,14 +9,11 @@ body {
     color: #212121;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 .app-bar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 1004;
     background: #a970ff;
     color: #000;
     display: flex;
@@ -129,13 +126,14 @@ body {
 }
 
 main {
-    padding-top: 64px;
+    flex: 1;
+    min-height: 0;
 }
 
 main video {
     display: block;
     width: 100%;
-    height: calc(100vh - 64px);
+    height: 100%;
 }
 
 .error {
