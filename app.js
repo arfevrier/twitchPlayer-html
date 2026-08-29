@@ -5,8 +5,11 @@ const VALID_INPUT = /^[a-zA-Z0-9_]+$/;
 const input = document.getElementById("input");
 const playBtn = document.getElementById("play-btn");
 const qualities = document.getElementById("qualities");
+const castBtn = document.getElementById("cast-btn");
 const error = document.getElementById("error");
 const main = document.querySelector("main");
+
+let currentStreamUrl = null;
 
 function isVod(value) {
     return /^\d+$/.test(value);
@@ -49,6 +52,9 @@ function buildRawUrl(value) {
 }
 
 function playStream(url) {
+    currentStreamUrl = url;
+    castBtn.disabled = false;
+
     const existing = main.querySelector("video");
     if (existing) existing.remove();
     hideError();
@@ -134,5 +140,37 @@ input.addEventListener("keydown", (e) => {
 });
 
 input.addEventListener("input", validateInput);
+
+window['__onGCastApiAvailable'] = function (isAvailable) {
+    if (isAvailable) {
+        cast.framework.CastContext.getInstance().setOptions({
+            receiverApplicationId: chrome.cast.media.DEFAULT_MEDIA_RECEIVER_APP_ID,
+            autoJoinPolicy: chrome.cast.AutoJoinPolicy.ORIGIN_SCOPED,
+        });
+    }
+};
+
+async function castStream() {
+    if (!currentStreamUrl) return;
+
+    const context = cast.framework.CastContext.getInstance();
+    let session = context.getCurrentSession();
+
+    if (!session) {
+        try {
+            await context.requestSession();
+            session = context.getCurrentSession();
+        } catch (e) {
+            return;
+        }
+    }
+    if (!session) return;
+
+    const mediaInfo = new chrome.cast.media.MediaInfo(currentStreamUrl, 'application/x-mpegurl');
+    const request = new chrome.cast.media.LoadRequest(mediaInfo);
+    session.loadMedia(request);
+}
+
+castBtn.addEventListener("click", castStream);
 
 document.addEventListener('DOMContentLoaded', playLocationHash);
