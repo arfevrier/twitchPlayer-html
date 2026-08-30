@@ -62,9 +62,10 @@ function playStream(url) {
     const video = document.createElement("video");
     video.controls = true;
     video.autoplay = true;
-    video.setAttribute("width", "100%");
-    video.setAttribute("height", "100%");
     video.setAttribute("name", "media");
+    video.addEventListener("loadedmetadata", () => {
+        video.classList.toggle("audio-only", video.videoWidth === 0 || video.videoHeight === 0);
+    });
 
     const source = document.createElement("source");
     source.src = url;
