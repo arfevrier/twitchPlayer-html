@@ -7,7 +7,6 @@ Minimalist Twitch player for watching livestreams and VODs without going through
 1. Enter a streamer name or a video ID
 2. Click **Play** — available qualities are fetched from the API
 3. Click a quality button to start playback
-4. Optionally, click **Cast** to send the stream to a Chromecast device
 
 The input is auto-detected: digits only = VOD, otherwise = livestream. If invalid characters are detected (e.g. a pasted URL), the input field is greyed out.
 
@@ -16,8 +15,6 @@ The m3u8 video stream is played natively by the browser via the `<video>` tag (n
 ## Requirements
 
 - Browser with native HLS support (Safari, Chrome, Edge)
-- Chromecast support requires Chrome
-- Google Cast SDK loaded from gstatic.com
 
 ## API
 

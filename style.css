@@ -106,26 +106,9 @@ body {
     background: #222;
 }
 
-#play-btn:disabled,
-#cast-btn:disabled {
+#play-btn:disabled {
     background: rgba(0, 0, 0, 0.3);
     cursor: not-allowed;
-}
-
-#cast-btn {
-    background: #2d2d2d;
-    color: #fff;
-    border: none;
-    padding: 0.35rem 1rem;
-    border-radius: 4px;
-    font-size: 0.85rem;
-    cursor: pointer;
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-
-#cast-btn:hover:not(:disabled) {
-    background: #222;
 }
 
 main {

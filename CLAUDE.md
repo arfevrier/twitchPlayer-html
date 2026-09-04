@@ -6,7 +6,6 @@ Minimalist Twitch player (live + VOD) as a static page.
 
 - HTML / CSS / vanilla JS, no build step
 - The m3u8 stream is played natively via `<video type="application/vnd.apple.mpegurl">`
-- Google Cast SDK (loaded from gstatic.com) for Chromecast support
 
 ## Structure
 
@@ -28,7 +27,6 @@ Base: `https://api.arfevrier.fr/v2`
 2. The app fetches `?raw` to get available qualities
 3. Quality buttons appear in the app bar
 4. User clicks a quality → a `<video>` element is inserted in the page with the m3u8 URL
-5. Optionally, user clicks Cast to send the stream to a Chromecast device
 
 ## Deployment
 
